@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- v2.10 (2026-12-03): 관제탑 접속 통계 — 넓은 화면은 왼쪽 기둥 메뉴 맨 아래, 휴대폰은 «내 정보»(로그아웃 옆)(관제탑 주인에게만), 떠 있는 단추 숨김(data-menu) -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -510,6 +511,12 @@ textarea.code{width:100%;min-height:220px;border:1px solid var(--line-2);border-
   #printArea .page{width:210mm;height:297mm;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
+<style id="hc-menu-css">/* 관제탑 접속 통계 자리 (2026-12-03): 관제탑 주인에게만 보임 · 인쇄 때 숨김 · 글자 줄바꿈 안 함 */
+html:not(.hc-owner) [data-hc-menu],html:not(.hc-owner) .hc-only{display:none!important}
+[data-hc-menu]{white-space:nowrap}
+@media print{[data-hc-menu],.hc-only{display:none!important}}
+@media (max-width:759px){.rail .hc-railstat{display:none!important}}
+</style>
 </head>
 <body>
 
@@ -584,6 +591,7 @@ textarea.code{width:100%;min-height:220px;border:1px solid var(--line-2);border-
     <img src="logo.png" alt="리듬 하우스">
     <div id="railBtns" style="display:flex;flex-direction:column;gap:8px"></div>
     <div class="grow"></div>
+    <button class="rb hc-railstat" type="button" data-hc-menu aria-label="접속 통계" title="접속 통계"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></button>
     <div class="ver" id="railVer"></div>
     <div class="vwm">Rhythm House</div>
   </nav>
@@ -625,7 +633,7 @@ const firebaseConfig = {
 const OWNER_EMAIL = "artist4rhythm@gmail.com";
 
 // ③ 앱 버전 — 고쳐 올릴 때마다 여기와 version.json을 같이 올립니다
-const APP_VERSION = '2.9', APP_DATE = '2026.11.17';
+const APP_VERSION = '2.10', APP_DATE = '2026.12.03';
 
 // ══════════════════════════════════════════════════════════════
 const $ = id => document.getElementById(id);
@@ -2666,7 +2674,7 @@ function viewMe(){
     <div class="field">악보 보기<div class="seg" role="group" aria-label="손 · 발 성부 보기">${VOICE_OPTS.map(([k, l]) => `<button data-act="voiceSet" data-f="${k}" aria-pressed="${(lsGet('rh-voices') || 'book') === k}">${l}</button>`).join('')}</div>
       <span class="sub">책대로 = 책이 정한 대로 · 1성부 = 손발 한 기둥 · 2성부 = 손 위 · 발(킥 · 하이햇 발) 아래 · 간결 = 아래 성부 쉼표 생략</span></div>
     <dl class="kv"><dt>앱 버전</dt><dd>v${APP_VERSION} · ${APP_DATE}</dd></dl>
-    <div><button class="btn" data-act="logout">로그아웃</button></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="logout">로그아웃</button><button class="btn" type="button" data-hc-menu>접속 통계</button></div>
     <span class="sub">홈 화면에 추가하면 앱처럼 열 수 있어요. 사파리는 공유 버튼 › 홈 화면에 추가, 크롬은 메뉴 › 홈 화면에 추가.</span>
   </div></div>`;
 }
@@ -2947,6 +2955,6 @@ if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch
 <style>
 html.narrow .mdetail .back{display:inline-flex!important}
 </style>
-<script src="https://artist4rhythm-hub.github.io/hyunwoo-control/connect.js" data-app="rhythm-house-score" defer></script>
+<script src="https://artist4rhythm-hub.github.io/hyunwoo-control/connect.js" data-app="rhythm-house-score" data-menu defer></script>
 </body>
 </html>
